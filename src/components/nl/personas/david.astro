@@ -105,12 +105,12 @@ import BrailleDetail from '@assets/tech/img/leesregeldetail.jpg'
     </h3>
     <ul>
       <li>
-        <a href="http://enseignement.be/index.php">
-          Slecht voorbeeld: koppen visueel nagemaakt
+        <a href="https://www.bpost.be/nl">
+          Slecht voorbeeld: koppen in de verkeerde volgorde en lege koppen
         </a>
       </li>
       <li>
-        <a href="https://www.belgium.be/fr/famille/identite/carte_d_identite">
+        <a href="https://www.belgium.be/nl/familie/identiteit/identiteitskaart">
           Goed voorbeeld: correct gebruik van structuur-elementen
         </a>
       </li>
@@ -122,11 +122,13 @@ import BrailleDetail from '@assets/tech/img/leesregeldetail.jpg'
         zijn schermlezer te gebruiken. 'H' staat voor 'kop' en verplaatst de
         schermlezer naar de volgende kop op de pagina. Het scannen van de koppen
         van een pagina is een goede manier om een idee te krijgen van de
-        structuur en informatie te vinden. In het eerste voorbeeld zijn de
-        koppen geen echte koppen in de HTML-code van de pagina. De schermlezer
-        ziet ze niet als zodanig en kan ze niet gebruiken om te navigeren. In
-        het tweede voorbeeld is de zichtbare structuur ook beschikbaar voor de
-        schermlezer.
+        structuur en informatie te vinden. In het eerste voorbeeld klopt de
+        koppenstructuur niet: de eerste kop is een h4, er zijn twee h1's, er
+        staan lege koppen op de pagina en er worden niveaus overgeslagen (van
+        h2 naar h5). De schermlezer leest de koppen voor, maar ze geven geen
+        logisch overzicht van de pagina. In het tweede voorbeeld is de
+        zichtbare structuur ook beschikbaar voor de schermlezer: één h1, met
+        daaronder h2's en h3's.
       </p>
     </aside>
   </section>

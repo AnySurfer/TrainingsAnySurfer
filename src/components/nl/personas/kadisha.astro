@@ -38,23 +38,91 @@
 <img src="https://images.anysurfer.be/gijs/Image_2017-11-03_13-55-35.png" alt="lichtinval maakt scherm van gsm onleesbaar" />
 </section> -->
 
-  <section>
+  <section class="contrast-slide">
     <h3>Voldoende contrast voor tekst</h3>
-    <ul>
-      <li>
-        Tekst kleiner dan 24px: <strong>minimum 4,5</strong>
+    <p class="contrast-intro">
+      Contrast = verschil in helderheid tussen tekst en achtergrond.<br />
+      Van <strong>1:1</strong> (geen contrast) tot <strong>21:1</strong> (zwart
+      op wit).
+    </p>
+
+    <div class="contrast-rules">
+      <div class="contrast-rule">
+        <span class="contrast-rule-ratio">4,5:1</span>
+        <span class="contrast-rule-label">gewone tekst</span>
+      </div>
+      <div class="contrast-rule">
+        <span class="contrast-rule-ratio">3:1</span>
+        <span class="contrast-rule-label">
+          grote tekst
+          <span class="contrast-rule-detail">vanaf 24px, of 18,5px vet</span>
+        </span>
+      </div>
+    </div>
+
+    <ul class="contrast-samples">
+      <li class="contrast-sample">
+        <span class="contrast-sample-text" style="color: #b3b3b3">
+          Zoek een gerecht
+        </span>
+        <span class="contrast-sample-ratio">2,1:1</span>
+        <span class="contrast-verdict fragment" data-fragment-index="1">
+          <span class="is-fail">✗ gewone tekst</span>
+          <span class="is-fail">✗ grote tekst</span>
+        </span>
       </li>
-      <li>Tekst groter dan 24px: minimum 3</li>
+      <li class="contrast-sample">
+        <span class="contrast-sample-text" style="color: #8a8a8a">
+          Zoek een gerecht
+        </span>
+        <span class="contrast-sample-ratio">3,5:1</span>
+        <span class="contrast-verdict fragment" data-fragment-index="1">
+          <span class="is-fail">✗ gewone tekst</span>
+          <span class="is-pass">✓ grote tekst</span>
+        </span>
+      </li>
+      <li class="contrast-sample">
+        <span class="contrast-sample-text" style="color: #767676">
+          Zoek een gerecht
+        </span>
+        <span class="contrast-sample-ratio">4,5:1</span>
+        <span class="contrast-verdict fragment" data-fragment-index="1">
+          <span class="is-pass">✓ gewone tekst</span>
+          <span class="is-pass">✓ grote tekst</span>
+        </span>
+      </li>
+      <li class="contrast-sample">
+        <span class="contrast-sample-text" style="color: #002943">
+          Zoek een gerecht
+        </span>
+        <span class="contrast-sample-ratio">15:1</span>
+        <span class="contrast-verdict fragment" data-fragment-index="1">
+          <span class="is-pass">✓ gewone tekst</span>
+          <span class="is-pass">✓ grote tekst</span>
+        </span>
+      </li>
     </ul>
+
     <aside class="notes">
       <p>
-        De contrastverhouding is de verhouding van de lichtsterkte tussen het
-        felst mogelijke wit, en het donkerst mogelijke zwart. 1:1 is
-        contrastloos en 21:1 is het maximaal mogelijke contrast.
+        De contrastverhouding vergelijkt de
+        helderheid van de tekstkleur met die van de achtergrondkleur. 1:1 is
+        geen contrast (wit op wit), 21:1 is het maximum (zwart op wit). Hoe
+        kleiner de tekst, hoe meer contrast nodig is: minimum 4,5:1 voor gewone
+        tekst, minimum 3:1 voor grote tekst. Grote tekst is vanaf 24px (18pt),
+        of vanaf 18,5px (14pt) als de tekst vet is.
       </p>
       <p>
-        The ratio between sizes in points and CSS pixels is 1pt = 1.333px,
-        therefore 14pt and 18pt are equivalent to approximately 18.5px and 24px.
+        Veel mensen vinden het tweede of derde voorbeeld al leesbaar. Klik daarna om het
+        oordeel te tonen. Verwijs terug naar de lichtgrijze tekst in het
+        zoekveld van Deliveroo op de vorige slide. Het derde grijs (#767676) is
+        het lichtste grijs dat op wit nog net mag voor gewone tekst.
+      </p>
+      <p>
+        <strong>Goed om te weten:</strong> de regel geldt ook voor
+        placeholdertekst in formuliervelden en voor tekst in afbeeldingen.
+        Logo's en uitgeschakelde knoppen zijn uitgezonderd. Voor iconen en
+        randen van knoppen en invoervelden geldt minimum 3:1.
       </p>
     </aside>
   </section>
@@ -175,3 +243,103 @@
     </ul>
   </section>
 </section>
+
+<style>
+  .contrast-intro {
+    margin: 0 0 0.6em;
+    font-size: 0.6em;
+    line-height: 1.4;
+  }
+
+  .contrast-rules {
+    display: flex;
+    justify-content: center;
+    gap: 1em;
+    margin-bottom: 0.7em;
+  }
+
+  .contrast-rule {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.3em 0.8em;
+    border-radius: 0.4em;
+    background: var(--as-control-background);
+    box-shadow: var(--as-elevation-1);
+    text-align: left;
+  }
+
+  .contrast-rule-ratio {
+    font-size: 1.3em;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .contrast-rule-label {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.6em;
+    line-height: 1.25;
+  }
+
+  .contrast-rule-detail {
+    color: var(--as-muted-text);
+    font-size: 0.85em;
+  }
+
+  .contrast-samples {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contrast-sample {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4em;
+    margin: 0;
+    padding: 0.7em 0.4em 0.6em;
+    border: 1px solid rgba(0, 41, 67, 0.15);
+    border-radius: 0.4em;
+    background: #fff;
+    font-size: 0.55em;
+  }
+
+  .contrast-sample-text {
+    font-size: 1.1em;
+    font-weight: 400;
+  }
+
+  .contrast-sample-ratio {
+    color: #002943;
+    font-size: 1.4em;
+    font-weight: 700;
+  }
+
+  .contrast-verdict {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25em;
+    width: 100%;
+  }
+
+  .contrast-verdict span {
+    padding: 0.15em 0.3em;
+    border-radius: 0.3em;
+    font-size: 0.85em;
+  }
+
+  .is-pass {
+    color: #145c24;
+    background: #e3f3e6;
+  }
+
+  .is-fail {
+    color: #8f1414;
+    background: #fbe7e7;
+  }
+</style>

@@ -67,8 +67,8 @@
         </span>
         <span class="contrast-sample-ratio">2,1:1</span>
         <span class="contrast-verdict fragment" data-fragment-index="1">
-          <span class="is-fail">✗ gewone tekst</span>
-          <span class="is-fail">✗ grote tekst</span>
+          <span class="is-fail"><svg class="verdict-icon" role="img" aria-label="onvoldoende voor" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg> gewone tekst</span>
+          <span class="is-fail"><svg class="verdict-icon" role="img" aria-label="onvoldoende voor" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg> grote tekst</span>
         </span>
       </li>
       <li class="contrast-sample">
@@ -77,8 +77,8 @@
         </span>
         <span class="contrast-sample-ratio">3,5:1</span>
         <span class="contrast-verdict fragment" data-fragment-index="1">
-          <span class="is-fail">✗ gewone tekst</span>
-          <span class="is-pass">✓ grote tekst</span>
+          <span class="is-fail"><svg class="verdict-icon" role="img" aria-label="onvoldoende voor" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg> gewone tekst</span>
+          <span class="is-pass"><svg class="verdict-icon" role="img" aria-label="voldoende voor" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg> grote tekst</span>
         </span>
       </li>
       <li class="contrast-sample">
@@ -87,8 +87,8 @@
         </span>
         <span class="contrast-sample-ratio">4,5:1</span>
         <span class="contrast-verdict fragment" data-fragment-index="1">
-          <span class="is-pass">✓ gewone tekst</span>
-          <span class="is-pass">✓ grote tekst</span>
+          <span class="is-pass"><svg class="verdict-icon" role="img" aria-label="voldoende voor" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg> gewone tekst</span>
+          <span class="is-pass"><svg class="verdict-icon" role="img" aria-label="voldoende voor" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg> grote tekst</span>
         </span>
       </li>
       <li class="contrast-sample">
@@ -97,8 +97,8 @@
         </span>
         <span class="contrast-sample-ratio">15:1</span>
         <span class="contrast-verdict fragment" data-fragment-index="1">
-          <span class="is-pass">✓ gewone tekst</span>
-          <span class="is-pass">✓ grote tekst</span>
+          <span class="is-pass"><svg class="verdict-icon" role="img" aria-label="voldoende voor" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg> gewone tekst</span>
+          <span class="is-pass"><svg class="verdict-icon" role="img" aria-label="voldoende voor" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg> grote tekst</span>
         </span>
       </li>
     </ul>
@@ -328,9 +328,19 @@
   }
 
   .contrast-verdict span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3em;
     padding: 0.15em 0.3em;
     border-radius: 0.3em;
     font-size: 0.85em;
+  }
+
+  .verdict-icon {
+    flex: none;
+    width: 1em;
+    height: 1em;
   }
 
   .is-pass {
